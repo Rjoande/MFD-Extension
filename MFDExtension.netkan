@@ -19,9 +19,7 @@ suggests:
   - name: KRAB
   - name: SituationalAwareness
   - name: NavUtilitiesUpdated
-  - any_of:
-      - name: DangIt
-      - name: DangItContinued
+  - name: DangItContinued
   - name: SystemHeat
   - name: DynamicBatteryStorage
-  - name: VesselView
+  - name: VesselView-UI-RasterPropMonitor
