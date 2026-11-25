@@ -103,7 +103,11 @@ Three custom colour modes for VesselView Continued
 (https://github.com/linuxgurugamer/VesselView), installed alongside it. Each
 ships as its own DLL under Extras/ (delete any folder you don't want and
 nothing else changes). All three are unrelated to the MFD bays above and
-require VesselView; the rest of the framework does not.
+require VesselView; the rest of the framework does not. The modes appear
+wherever a VesselView UI is installed: on the IVA monitor with
+VesselView-UI-RasterPropMonitor, in the toolbar window with
+VesselView-UI-Toolbar (CKAN names). Either one alone is enough, and both can
+be installed together.
 
   EFIS SEVERITY  Every part on the same WARNING/CAUTION/ADVISORY severity
                  scale CAS uses, replacing VesselView's own STATE-mode
@@ -136,6 +140,9 @@ REQUIREMENTS
   promotes plain RasterPropMonitor screens to this same MAS prop across an
   entire install. Check for MOARdV/Patches/000_JSI-To-MAS.cfg if unsure which
   one your IVAs actually use.
+* Optional for the Extras only: VesselView Continued with at least one of
+  its UIs (VesselView-UI-RasterPropMonitor for the IVA monitor,
+  VesselView-UI-Toolbar for the toolbar window).
 * DangIt, Ferram Aerospace Research (FAR) and/or Real Battery are all
   optional. CAS reads whichever are present. DynamicBatteryStorage and
   SystemHeat are also optional, but they're what the ELEC and TCS bays read.
