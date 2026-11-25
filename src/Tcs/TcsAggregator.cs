@@ -493,7 +493,7 @@ namespace MFDExtension.Tcs
         //     PWR   120 Ec/s    HEAT 900 kW
         //     CORE  905/900 K   THR  85%  INTEG 100%    fission, exactly 40 columns even at "1234/1234 K"
         //     LIFE  2y 41d                              fission: FUEL n% when not burning / config unreadable
-        //   fusion: row 3 "TEMP  900 K       CHARGE 85%" (outlet temperature), row 4 blank
+        //   fusion: row 3 "TEMP  1612/1600 K THR  85%" (loop/outlet; CHARGE 42.5% while charging, nothing when off), row 4 blank
         private static void RenderReactor(StringBuilder sb, ReactorInfo reactor, int screenWidth)
         {
             string stateWord;
@@ -540,14 +540,41 @@ namespace MFDExtension.Tcs
             }
             else
             {
-                sb.Append("  TEMP  ").Append((reactor.CoreTemperature.ToString("F0", Inv) + " K").PadRight(GridValueWidth));
-                if (!float.IsNaN(reactor.ChargeFraction))
+                AppendFusionTemperature(sb, reactor);
+                if (reactor.State == ReactorState.On)
                 {
-                    sb.Append("CHARGE ").Append(((int)Math.Round(Mathf.Clamp01(reactor.ChargeFraction) * 100f)).ToString(Inv)).Append('%');
+                    sb.Append("THR  ").Append(((int)Math.Round(reactor.Throttle)).ToString(Inv)).Append('%');
+                }
+                else if (reactor.State == ReactorState.Charging && !float.IsNaN(reactor.ChargeFraction))
+                {
+                    sb.Append("CHARGE ").Append((Mathf.Clamp01(reactor.ChargeFraction) * 100f).ToString("F1", Inv)).Append('%');
                 }
                 sb.Append(NL);
                 sb.Append(NL);
             }
+        }
+
+        // "  TEMP  loop/outlet K" padded to the grid, the loop value amber above
+        // the outlet temperature and red in the last quarter before the
+        // shutdown temperature; outlet only if the heat module is unreadable.
+        private static void AppendFusionTemperature(StringBuilder sb, ReactorInfo reactor)
+        {
+            string outlet = reactor.NominalTemperature.ToString("F0", Inv);
+            sb.Append("  TEMP  ");
+            if (float.IsNaN(reactor.CoreTemperature))
+            {
+                sb.Append((outlet + " K").PadRight(GridValueWidth));
+                return;
+            }
+            float redFrom = float.IsNaN(reactor.CriticalTemperature) ? float.MaxValue
+                          : reactor.CriticalTemperature - 0.25f * (reactor.CriticalTemperature - reactor.NominalTemperature);
+            string tag = reactor.CoreTemperature >= redFrom ? RedTag
+                       : reactor.CoreTemperature >= reactor.NominalTemperature + OvertempMargin ? AmberTag : null;
+            string loop = reactor.CoreTemperature.ToString("F0", Inv);
+            if (tag != null) sb.Append(tag);
+            sb.Append(loop);
+            if (tag != null) sb.Append(ResetTag);
+            sb.Append(("/" + outlet + " K").PadRight(Math.Max(0, GridValueWidth - loop.Length)));
         }
 
         internal static string BuildReactorsPage(Vessel vessel, int screenWidth, ref int scrollOffset)

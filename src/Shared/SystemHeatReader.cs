@@ -55,10 +55,10 @@ namespace MFDExtension.Shared
         public ReactorState State;
         public float Power;              // Ec/s
         public float Heat;               // kW
-        public float Throttle;           // %, fission only (CurrentThrottle, the actual one)
-        public float CoreTemperature;    // K; fusion: SystemOutletTemperature
-        public float NominalTemperature; // K, fission only
-        public float CriticalTemperature;// K, fission only
+        public float Throttle;           // %, the actual one: fission CurrentThrottle, fusion reactorThrottle
+        public float CoreTemperature;    // K; fusion: loop temperature of its heat module, NaN = unreadable
+        public float NominalTemperature; // K; fusion: SystemOutletTemperature
+        public float CriticalTemperature;// K; fusion: ShutdownTemperature (the reactor trips there)
         public float Integrity = 100f;   // %, fission only
         public double LifeSeconds = double.NaN; // fission: fuel time at the current throttle; NaN = not computable / reactor not burning
         public double FuelFraction = double.NaN; // fission: FuelName amount / maxAmount; NaN = unknown
@@ -154,6 +154,8 @@ namespace MFDExtension.Shared
         private static PropertyInfo simulatorLoops;
         private static PropertyInfo loopId, loopTemperature, loopNominal, loopNetFlux, loopModules;
         private static FieldInfo moduleTotalFlux, moduleConsumedFlux, moduleUsed;
+        private static Type heatModuleType;
+        private static FieldInfo moduleId, moduleLoopTemperature; // optional: fusion loop temperature only
         private static FieldInfo settingsIdleThreshold;
 
         private static Type fissionType;
@@ -174,7 +176,8 @@ namespace MFDExtension.Shared
         // per concrete Type on first sight (no FFT assembly lookup needed).
         private sealed class FusionFields
         {
-            public FieldInfo Enabled, Charging, CurrentCharge, ChargeGoal, SystemPower, PowerProduced, OutletTemperature;
+            public FieldInfo Enabled, Charging, CurrentCharge, ChargeGoal, SystemPower, PowerProduced, OutletTemperature,
+                             ShutdownTemperature, HeatModuleID, Throttle;
         }
         private static readonly Dictionary<Type, FusionFields> fusionFields = new Dictionary<Type, FusionFields>();
 
@@ -233,6 +236,9 @@ namespace MFDExtension.Shared
                 if (vesselSimulator == null || simulatorLoops == null || loopId == null || loopTemperature == null
                     || loopNominal == null || loopNetFlux == null || loopModules == null
                     || moduleTotalFlux == null || moduleConsumedFlux == null || moduleUsed == null) return;
+                heatModuleType = moduleType;
+                moduleId = moduleType.GetField("moduleID", inst);
+                moduleLoopTemperature = moduleType.GetField("currentLoopTemperature", inst);
 
                 // Everything below is optional: a missing member costs one
                 // page section (reactors, cryo, sinks) or one refinement
@@ -608,6 +614,10 @@ namespace MFDExtension.Shared
                     SystemPower = type.GetField("SystemPower", inst),
                     PowerProduced = type.GetField("CurrentPowerProduced", inst),
                     OutletTemperature = type.GetField("SystemOutletTemperature", inst),
+                    ShutdownTemperature = type.GetField("ShutdownTemperature", inst),
+                    HeatModuleID = type.GetField("HeatModuleID", inst),
+                    // protected, 0..1, eased toward the setpoint by the reactor itself
+                    Throttle = type.GetField("reactorThrottle", BindingFlags.NonPublic | BindingFlags.Instance),
                 };
                 fusionFields[type] = fields;
             }
@@ -619,13 +629,35 @@ namespace MFDExtension.Shared
             info.State = enabled ? ReactorState.On : charging ? ReactorState.Charging : ReactorState.Off;
             if (fields.SystemPower != null) info.Heat = (float)fields.SystemPower.GetValue(module);
             if (fields.PowerProduced != null) info.Power = (float)fields.PowerProduced.GetValue(module);
-            if (fields.OutletTemperature != null) info.CoreTemperature = (float)fields.OutletTemperature.GetValue(module);
+            if (fields.OutletTemperature != null) info.NominalTemperature = (float)fields.OutletTemperature.GetValue(module);
+            info.CriticalTemperature = fields.ShutdownTemperature != null ? (float)fields.ShutdownTemperature.GetValue(module) : float.NaN;
+            if (fields.Throttle != null) info.Throttle = (float)fields.Throttle.GetValue(module) * 100f;
+            info.CoreTemperature = FusionLoopTemperature(module, fields);
             if (fields.CurrentCharge != null && fields.ChargeGoal != null)
             {
                 float goal = (float)fields.ChargeGoal.GetValue(module);
                 if (goal > 0f) info.ChargeFraction = (float)fields.CurrentCharge.GetValue(module) / goal;
             }
             return info;
+        }
+
+        // The reactor trips on its heat module's loop temperature (FFT checks
+        // heatModule.LoopTemperature >= ShutdownTemperature), so that is the
+        // fusion "core" temperature; the module is the part's ModuleSystemHeat
+        // whose moduleID matches the reactor's HeatModuleID.
+        private static float FusionLoopTemperature(PartModule module, FusionFields fields)
+        {
+            if (fields.HeatModuleID == null || moduleId == null || moduleLoopTemperature == null) return float.NaN;
+            string id = fields.HeatModuleID.GetValue(module) as string;
+            PartModuleList modules = module.part.Modules;
+            for (int i = 0; i < modules.Count; ++i)
+            {
+                PartModule candidate = modules[i];
+                if (candidate != null && heatModuleType.IsInstanceOfType(candidate)
+                    && (string)moduleId.GetValue(candidate) == id)
+                    return (float)moduleLoopTemperature.GetValue(candidate);
+            }
+            return float.NaN;
         }
     }
 }
