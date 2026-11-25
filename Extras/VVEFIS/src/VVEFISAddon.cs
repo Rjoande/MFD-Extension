@@ -24,23 +24,24 @@ namespace VVEFIS
             // a method's type references only when JIT-compiling it, so keeping
             // them out of here turns a missing install into a silent no-op
             // rather than a TypeLoadException.
-            if (!IsVesselViewPresent()) return;
-            Register();
+            // Each VesselView UI ships as its own CKAN package and DLL
+            // (VesselView-UI-RasterPropMonitor -> VesselViewRPM, -UI-Toolbar ->
+            // VesselViewPlugin); either may be installed alone, so each
+            // registration lives in its own method behind its own check (CLR
+            // assembly names, see ModPresence).
+            if (ModPresence.IsLoaded("VesselViewRPM")) RegisterMfdMenu();
+            if (ModPresence.IsLoaded("VesselViewPlugin")) RegisterToolbarMode();
         }
 
-        private static bool IsVesselViewPresent()
+        // The "Custom display modes" menu on the RPM/MAS monitor.
+        private static void RegisterMfdMenu()
         {
-            // By CLR assembly name: VesselView Continued stamps one shared
-            // KSPAssembly name on all five of its DLLs - see ModPresence.
-            return ModPresence.IsLoaded("VesselViewRPM");
-        }
-
-        private static void Register()
-        {
-            // The RPM/MAS bridge menu, plus the standalone VV plugin window.
-            // On a trimmed install with VesselViewRPM but no VesselViewPlugin
-            // this throws inside Start(): Unity logs it and the mode stays off.
             VViewCustomMenusMenu.registerMenu(CreateMenu);
+        }
+
+        // The standalone VesselView window opened from the toolbar.
+        private static void RegisterToolbarMode()
+        {
             VesselView.VesselViewPlugin.registerCustomMode(BuildSettings());
         }
 
