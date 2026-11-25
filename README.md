@@ -41,7 +41,7 @@ The vessel's thermal picture on three pages (press **R4** to cycle, or step with
 
 ## Extras (optional)
 
-Three custom colour modes for [VesselView Continued](https://github.com/linuxgurugamer/VesselView), installed alongside it. Each ships as its own DLL under `Extras/` (delete any folder you don't want and nothing else changes). All three are unrelated to the MFD bays above and require VesselView; the rest of the framework does not.
+Three custom colour modes for [VesselView Continued](https://github.com/linuxgurugamer/VesselView), installed alongside it. Each ships as its own DLL under `Extras/` (delete any folder you don't want and nothing else changes). All three are unrelated to the MFD bays above and require VesselView; the rest of the framework does not. The modes appear wherever a VesselView UI is installed: on the IVA monitor with **VesselView-UI-RasterPropMonitor**, in the toolbar window with **VesselView-UI-Toolbar** (CKAN names). Either one alone is enough, and both can be installed together.
 
 | Mode | What it shows |
 |---|---|
@@ -56,6 +56,7 @@ EFIS SEVERITY and SHELL TEMP offer a wireframe toggle, switchable in flight from
 - Kerbal Space Program 1.12.5
 - [ModuleManager](https://github.com/sarbian/ModuleManager)
 - [MOARdV's Avionics Systems](https://github.com/MOARdV/AvionicsSystems). This release targets the MAS-flavoured BasicMFD prop (`MAS_JSI_BasicMFD`); it does nothing on an install without MAS. Note that MAS itself commonly promotes plain RasterPropMonitor screens to this same MAS prop across an entire install. Check for `MOARdV/Patches/000_JSI-To-MAS.cfg` if unsure which one your IVAs actually use.
+- Optional for the Extras only: VesselView Continued with at least one of its UIs (VesselView-UI-RasterPropMonitor for the IVA monitor, VesselView-UI-Toolbar for the toolbar window).
 - DangIt, Ferram Aerospace Research (FAR), and/or Real Battery are all optional. CAS reads whichever are present by reflection. DynamicBatteryStorage and SystemHeat are also optional, but they're what the ELEC and TCS bays read.
 
 ## Installation
