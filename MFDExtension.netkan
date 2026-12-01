@@ -1,5 +1,9 @@
 spec_version: v1.4
 identifier: MFDExtension
+name: MFD Extension
+abstract: >-
+  Additive pages for the MAS BasicMFD: a shared bay for other avionics mods,
+  plus crew alerting, electrical and thermal pages
 $kref: '#/ckan/github/Rjoande/MFD-Extension'
 $vref: '#/ckan/ksp-avc'
 x_netkan_version_edit: '^[vV]?(?<version>.+)$'
@@ -12,14 +16,6 @@ tags:
 depends:
   - name: ModuleManager
   - name: AvionicsSystems
-suggests:
-  - name: FerramAerospaceResearchContinued
-  - name: RealBattery
-  - name: KRILL
-  - name: KRAB
-  - name: SituationalAwareness
-  - name: NavUtilitiesUpdated
-  - name: DangItContinued
-  - name: SystemHeat
-  - name: DynamicBatteryStorage
-  - name: VesselView-UI-RasterPropMonitor
+# suggests live in GameData/MFDExtension/MFDExtension.ckan (internal .ckan,
+# read from each release zip): keep them out of here, a field set in this
+# file would win over the internal one.
