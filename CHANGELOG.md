@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.4.3
+
+- **TCS REACTORS: a live temperature for fusion reactors.** Far Future Technologies reactors now show their heat loop's temperature against the design outlet (`TEMP 1612/1600 K`), amber above it and red close to the automatic shutdown. While charging, `CHARGE` has one decimal, like the reactor's own menu; while running, `THR` shows the actual power level.
+- **Renamed to MFD Extension** everywhere, the hub page included (it still read "MFD Extended").
+- **CKAN**: the package now carries its own metadata, with the optional mods it reads listed as suggestions; the VesselView extras are installed too.
+
+### Extras (optional; requires VesselView Continued)
+
+- **Fixed: the three color modes work with either VesselView UI on its own.** With only the IVA monitor UI installed they no longer vanish from the monitor, and with only the toolbar UI they now show up in its window too.
+
 ## v0.4.2
 
 - **Compact lists on TCS LOOPS and ELEC.** Identical parts (a symmetry group of radiators, a bank of solar panels) fold into one row, with their heat or power summed. Use MFD's buttons ◄/► to collapse/expand.

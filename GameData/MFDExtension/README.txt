@@ -1,4 +1,4 @@
-MFD EXTENSION  v0.4.2
+MFD EXTENSION  v0.4.3
 =====================
 
 An additive "second world" for an existing RasterPropMonitor / MOARdV's
@@ -89,11 +89,12 @@ Thermal Control System, TCS (R4)
   counts), then every loop with its members (what each source adds, what the
   loop actually allocated to each radiator or sink), then every reactor
   (state, power, heat, core temperature, throttle, core integrity, fuel life).
-  Fusion reactors from Far Future Technologies are listed too, with what
-  SystemHeat's own panel reads from them. On the loops page RIGHT and LEFT
-  switch between one row per part and one row per group of identical parts
-  ("(6) Thermal Control System (large)", fluxes summed); compact is the
-  default. Says so plainly if SystemHeat isn't installed.
+  Fusion reactors from Far Future Technologies are listed too: heat loop
+  temperature against the design outlet, charge while charging, throttle
+  while running. On the loops page RIGHT and LEFT switch between one row per
+  part and one row per group of identical parts ("(6) Thermal Control System
+  (large)", fluxes summed); compact is the default. Says so plainly if
+  SystemHeat isn't installed.
 
 
 EXTRAS (OPTIONAL)

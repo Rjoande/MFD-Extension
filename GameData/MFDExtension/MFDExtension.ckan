@@ -1,0 +1,16 @@
+{
+    "spec_version": "v1.4",
+    "identifier": "MFDExtension",
+    "suggests": [
+        { "name": "FerramAerospaceResearchContinued" },
+        { "name": "RealBattery" },
+        { "name": "KRILL" },
+        { "name": "KRAB" },
+        { "name": "SituationalAwareness" },
+        { "name": "NavUtilitiesUpdated" },
+        { "name": "DangItContinued" },
+        { "name": "SystemHeat" },
+        { "name": "DynamicBatteryStorage" },
+        { "name": "VesselView-UI-RasterPropMonitor" }
+    ]
+}
