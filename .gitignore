@@ -23,3 +23,6 @@ Thumbs.db
 # Packaged release archives — built from the tracked source, not source
 # themselves; distributed via GitHub Releases, not the repo tree.
 *.zip
+
+# release zip config for 000_MASTER/tools/make_release.py (local)
+release.json
