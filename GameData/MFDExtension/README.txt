@@ -175,9 +175,8 @@ KNOWN LIMITATIONS & FUTURE PLANS
   ones.
 * English only for now.
 
-Planned next:
-
-* Support for other monitor types beyond MAS_JSI_BasicMFD.
+Planned changes are listed in ROADMAP.md on GitHub:
+https://github.com/Rjoande/MFD-Extension/blob/main/ROADMAP.md
 
 
 SENDING LOGS AND SCREENSHOTS
