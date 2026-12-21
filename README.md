@@ -71,9 +71,7 @@ Copy the contents of this repository into your `GameData` folder, so you end up 
 - CAS's fault-name abbreviations are keyed on the English strings, so a localized DangIt install falls back to ellipsis truncation for the longer ones.
 - English only for now.
 
-Planned next:
-
-- Support for other monitor types beyond `MAS_JSI_BasicMFD`.
+See [ROADMAP.md](ROADMAP.md) for planned changes.
 
 ## Sending logs and screenshots
 
