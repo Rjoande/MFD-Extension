@@ -3,8 +3,6 @@
 [![CKAN](https://img.shields.io/badge/CKAN-indexed-3fa34d?labelColor=1b2130)](https://github.com/KSP-CKAN/CKAN-meta/tree/master/MFDExtension)
 [![Version](https://img.shields.io/github/v/release/Rjoande/MFD-Extension?include_prereleases&label=version&labelColor=1b2130&color=f2a541)](https://github.com/Rjoande/MFD-Extension/releases)
 
-# MFD Extension
-
 An additive "second world" for an existing RasterPropMonitor / MOARdV's Avionics Systems (MAS) multi-function display, reachable with a button
 press, exitable the same way, without replacing, renaming, or otherwise disturbing anything the host IVA already does.
 
