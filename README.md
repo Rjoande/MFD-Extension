@@ -101,6 +101,8 @@ Please reproduce the problem in a fresh game session first, then quit KSP before
 
 [MIT](LICENSE).
 
+Kerbal Space Program, the Kerbals and all related characters, names, marks and settings belong to their respective owners. They appear here as fan content and are not covered by this license. This project is not affiliated with or endorsed by the owners of Kerbal Space Program.
+
 ## Credits
 
 Author: Rjoande. Built with the help of Claude Code.
